@@ -1,0 +1,36 @@
+/* Navbar nach webflasher-ui/flash.html. Farben über antds CSS-Variablen,
+   Höhe, Padding und Hintergrund kommen aus dem Layout-Token in antd-theme.ts. */
+
+.app-header-layout {
+  flex: none;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ant-margin);
+  border-bottom: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border-secondary);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--ant-font-size-lg);
+  font-weight: 600;
+  color: var(--ant-color-text);
+}
+
+.app-header__brand:hover {
+  color: var(--ant-color-text);
+}
+
+.app-header__logo {
+  color: var(--ant-color-primary);
+}
+
+.app-header__nav {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+}

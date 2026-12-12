@@ -7,18 +7,7 @@ function FlashPage() {
 
     return (
         <>
-            <div>
-                <input
-                    ref={fileInput}
-                    type="file"
-                    hidden
-                    onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                />
-                <button onClick={() => fileInput.current?.click()}>
-                    Image Upload
-                </button>
-                {file?.name}
-            </div>
+            
             <button disabled={!file} onClick={() => { /* TODO: flashen */ }}>
                 Flash
             </button>

@@ -1,14 +1,10 @@
 // Webflasher — Ant Design Theme
-// In .tsx umbenennen und `import type { ThemeConfig } from 'antd'` ergänzen,
-// falls das Projekt TypeScript nutzt.
-//
-//   import { ConfigProvider } from 'antd';
-//   import { webflasherTheme } from './antd-theme';
-//   <ConfigProvider theme={webflasherTheme}>…</ConfigProvider>
+// Eingebunden in main.tsx über <ConfigProvider theme={webflasherTheme}>.
 
 import { theme } from 'antd';
+import type { ThemeConfig } from 'antd';
 
-export const webflasherTheme = {
+export const webflasherTheme: ThemeConfig = {
   algorithm: theme.darkAlgorithm,
   token: {
     // Flächen: Layout schwarz, Container eine Stufe heller
@@ -38,7 +34,22 @@ export const webflasherTheme = {
     Input: { controlHeight: 40 },
     Select: { controlHeight: 40 },
     Layout: { headerHeight: 56, headerBg: '#141414', headerPadding: '0 24px' },
-    Menu: { darkItemBg: '#141414', darkSubMenuItemBg: '#141414' },
+    // Navbar: graue Einträge, aktiver Eintrag blau mit 2px-Ink-Bar unten, kein Flächen-Highlight
+    Menu: {
+      itemBg: 'transparent',
+      itemColor: '#A6A6A6',
+      itemHoverColor: '#E0E0E0',
+      horizontalItemHoverColor: '#E0E0E0',
+      itemSelectedColor: '#1668dc',
+      horizontalItemSelectedColor: '#1668dc',
+      horizontalItemSelectedBg: 'transparent',
+      activeBarHeight: 2,
+      horizontalLineHeight: '56px',
+      itemPaddingInline: 16,
+      colorSplit: 'transparent',     // keine eigene Unterkante, die Linie trägt der Header
+    },
+    // Status-Punkt im Geräte-Tag
+    Badge: { statusSize: 6, fontSize: 12, colorText: '#A6A6A6' },
   },
 };
 
